@@ -16,7 +16,7 @@ export default function Process() {
           <nav className="flex items-center gap-9">
             <Link to="/works" className="text-white hover:text-primary-yellow transition-colors text-sm font-medium leading-normal">Work</Link>
             <Link to="/process" className="text-primary-yellow text-sm font-medium leading-normal">Process</Link>
-            <Link to="/about" className="text-white hover:text-primary-yellow transition-colors text-sm font-medium leading-normal">About</Link>
+            <Link to="/process" className="text-white hover:text-primary-yellow transition-colors text-sm font-medium leading-normal">About</Link>
             <Link to="/contact" className="text-white hover:text-primary-yellow transition-colors text-sm font-medium leading-normal">Contact</Link>
           </nav>
           <Link to="/contact" className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary-yellow text-[#181711] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white transition-colors">
@@ -227,7 +227,7 @@ export default function Process() {
             <ul className="flex flex-col gap-2">
               <li><Link to="/works" className="text-[#bab59c] hover:text-white transition-colors text-sm">Work</Link></li>
               <li><Link to="/process" className="text-[#bab59c] hover:text-white transition-colors text-sm">Process</Link></li>
-              <li><Link to="/about" className="text-[#bab59c] hover:text-white transition-colors text-sm">About</Link></li>
+              <li><Link to="/process" className="text-[#bab59c] hover:text-white transition-colors text-sm">About</Link></li>
               <li><Link to="/contact" className="text-[#bab59c] hover:text-white transition-colors text-sm">Contact</Link></li>
             </ul>
           </div>

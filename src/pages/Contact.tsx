@@ -1,7 +1,43 @@
-import React from 'react';
+import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    producerName: '',
+    company: '',
+    email: '',
+    phone: '',
+    projectLogline: '',
+    nda: false,
+  });
+  const [status, setStatus] = useState<'idle' | 'error' | 'sent'>('idle');
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!form.producerName.trim() || !form.email.trim() || !form.projectLogline.trim()) {
+      setStatus('error');
+      return;
+    }
+
+    const subject = encodeURIComponent(`New Project Inquiry from ${form.producerName}`);
+    const body = encodeURIComponent(
+      [
+        `Producer Name: ${form.producerName}`,
+        `Production Company: ${form.company || 'N/A'}`,
+        `Email: ${form.email}`,
+        `Phone: ${form.phone || 'N/A'}`,
+        `NDA Required: ${form.nda ? 'Yes' : 'No'}`,
+        '',
+        'Project Logline:',
+        form.projectLogline,
+      ].join('\n'),
+    );
+
+    window.location.href = `mailto:casting@sadigital.com?subject=${subject}&body=${body}`;
+    setStatus('sent');
+  };
+
   return (
     <div className="bg-background-light dark:bg-bg-dark-1 font-newsreader text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
       <div className="film-grain"></div>
@@ -59,21 +95,26 @@ export default function Contact() {
               <p className="text-slate-500 dark:text-slate-400 italic text-lg">Production details required below.</p>
             </div>
 
-            <form className="space-y-8">
+            <form className="space-y-8" onSubmit={onSubmit}>
               {/* Row 1 */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="group">
                   <label className="block text-primary-yellow-dim uppercase text-xs font-bold tracking-widest mb-2 group-focus-within:text-white transition-colors">Producer Name</label>
                   <input
                     type="text"
+                    value={form.producerName}
+                    onChange={(event) => setForm((prev) => ({ ...prev, producerName: event.target.value }))}
                     className="w-full bg-transparent border-b border-slate-600 focus:border-primary-yellow-dim text-slate-900 dark:text-white py-3 px-0 focus:ring-0 placeholder-slate-500/50 transition-all duration-300 font-newsreader text-lg outline-none"
                     placeholder="Enter full name"
+                    required
                   />
                 </div>
                 <div className="group">
                   <label className="block text-primary-yellow-dim uppercase text-xs font-bold tracking-widest mb-2 group-focus-within:text-white transition-colors">Production Company</label>
                   <input
                     type="text"
+                    value={form.company}
+                    onChange={(event) => setForm((prev) => ({ ...prev, company: event.target.value }))}
                     className="w-full bg-transparent border-b border-slate-600 focus:border-primary-yellow-dim text-slate-900 dark:text-white py-3 px-0 focus:ring-0 placeholder-slate-500/50 transition-all duration-300 font-newsreader text-lg outline-none"
                     placeholder="Company name"
                   />
@@ -83,17 +124,22 @@ export default function Contact() {
               {/* Row 2 */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="group">
-                  <label className="block text-primary-yellow-dim uppercase text-xs font-bold tracking-widest mb-2 group-focus-within:text-white transition-colors">Contact Frequency</label>
+                  <label className="block text-primary-yellow-dim uppercase text-xs font-bold tracking-widest mb-2 group-focus-within:text-white transition-colors">Email</label>
                   <input
                     type="email"
+                    value={form.email}
+                    onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
                     className="w-full bg-transparent border-b border-slate-600 focus:border-primary-yellow-dim text-slate-900 dark:text-white py-3 px-0 focus:ring-0 placeholder-slate-500/50 transition-all duration-300 font-newsreader text-lg outline-none"
                     placeholder="producer@example.com"
+                    required
                   />
                 </div>
                 <div className="group">
                   <label className="block text-primary-yellow-dim uppercase text-xs font-bold tracking-widest mb-2 group-focus-within:text-white transition-colors">Phone (Optional)</label>
                   <input
                     type="tel"
+                    value={form.phone}
+                    onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))}
                     className="w-full bg-transparent border-b border-slate-600 focus:border-primary-yellow-dim text-slate-900 dark:text-white py-3 px-0 focus:ring-0 placeholder-slate-500/50 transition-all duration-300 font-newsreader text-lg outline-none"
                     placeholder="+1 (555) 000-0000"
                   />
@@ -104,9 +150,12 @@ export default function Contact() {
               <div className="group">
                 <label className="block text-primary-yellow-dim uppercase text-xs font-bold tracking-widest mb-2 group-focus-within:text-white transition-colors">Project Logline</label>
                 <textarea
+                  value={form.projectLogline}
+                  onChange={(event) => setForm((prev) => ({ ...prev, projectLogline: event.target.value }))}
                   className="w-full bg-surface-dark-1/30 dark:bg-surface-dark-1/50 border border-slate-700 rounded-sm focus:border-primary-yellow-dim text-slate-900 dark:text-white p-4 focus:ring-0 placeholder-slate-500/50 transition-all duration-300 resize-none font-newsreader text-lg leading-relaxed outline-none"
                   placeholder="Briefly describe the vision or scope of the production..."
                   rows={3}
+                  required
                 ></textarea>
               </div>
 
@@ -116,6 +165,8 @@ export default function Contact() {
                   <input
                     id="nda"
                     type="checkbox"
+                    checked={form.nda}
+                    onChange={(event) => setForm((prev) => ({ ...prev, nda: event.target.checked }))}
                     className="w-4 h-4 border-slate-600 rounded bg-transparent text-primary-yellow-dim focus:ring-primary-yellow-dim focus:ring-offset-bg-dark-1"
                   />
                 </div>
@@ -127,7 +178,7 @@ export default function Contact() {
               {/* Submit Action */}
               <div className="pt-6 flex justify-end">
                 <button
-                  type="button"
+                  type="submit"
                   className="group relative px-8 py-3 bg-primary-yellow-dim hover:bg-white text-bg-dark-1 font-bold uppercase tracking-widest text-sm rounded-sm transition-all duration-300 overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
@@ -135,6 +186,16 @@ export default function Contact() {
                   </span>
                 </button>
               </div>
+              {status === 'error' && (
+                <p className="text-sm text-red-400">
+                  Please provide your name, email, and project details.
+                </p>
+              )}
+              {status === 'sent' && (
+                <p className="text-sm text-emerald-400">
+                  Your email app should open with the project brief prefilled.
+                </p>
+              )}
             </form>
           </div>
 

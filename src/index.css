@@ -10,6 +10,8 @@
   --color-primary-yellow: #f4d125;
   --color-primary-yellow-dim: #f4c025;
   --color-primary-blue: #0d0df2;
+  --color-background-light: #f7f5ef;
+  --color-background-dark: #12110d;
   
   --color-bg-dark-1: #181711;
   --color-bg-dark-2: #0a0a10;
@@ -17,6 +19,17 @@
 
   --color-surface-dark-1: #221f10;
   --color-surface-dark-2: #1a1a2e;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background-light);
 }
 
 @layer utilities {
